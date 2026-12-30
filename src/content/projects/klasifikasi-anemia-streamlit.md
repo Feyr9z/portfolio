@@ -24,4 +24,4 @@ Aplikasi edukatif dan simulatif berbasis web yang menerapkan inferensi **Logika 
 ## Catatan Teknis
 
 - Dibangun menggunakan Python, Streamlit, `scikit-fuzzy`, NumPy, Pandas, dan Plotly.
-- Siap di-deploy langsung ke Streamlit Community Cloud dengan Python 3.11.
+- Antarmuka klinis modern dengan pilihan contoh kasus cepat, kalkulasi real-time, serta visualisasi kurva fuzzy dan radar chart interaktif.
