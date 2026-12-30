@@ -43,24 +43,29 @@ const { Content } = await render(project);
       </p>
 
       <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href={project.data.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
-        >
-          Lihat di GitHub ↗
-        </a>
         {project.data.demo && (
           <a
             href={project.data.demo}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center rounded-xl border border-slate-300 bg-white/70 px-4 py-2 text-sm font-medium text-slate-800 transition hover:border-cyan-500/50 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+            class="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-300"
           >
-            Buka Live Demo ↗
+            Coba Live Demo ↗
           </a>
         )}
+        <a
+          href={project.data.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[
+            'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm transition',
+            project.data.demo
+              ? 'border border-slate-300 bg-white/70 font-medium text-slate-800 hover:border-cyan-500/50 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200'
+              : 'bg-cyan-400 font-semibold text-slate-950 hover:bg-cyan-300',
+          ]}
+        >
+          Lihat di GitHub ↗
+        </a>
       </div>
 
       <ul class="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200/80 pt-5 dark:border-slate-800">

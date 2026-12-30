@@ -7,7 +7,7 @@ stack: ["Laravel", "Vue", "Inertia.js", "Tailwind CSS", "MySQL", "Docker"]
 repo: "https://github.com/Feyr9z/spk-diagnosis-penyakit-kulit"
 cover: "/images/projects/spk-diagnosis-penyakit-kulit.webp"
 gallery: ["/images/projects/spk-diagnosis-penyakit-kulit-2.webp"]
-order: 4
+order: 5
 year: "2025"
 ---
 

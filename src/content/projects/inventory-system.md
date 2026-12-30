@@ -7,7 +7,7 @@ stack: ["Laravel", "PHP", "Blade", "Tailwind CSS", "PostgreSQL", "Vite"]
 repo: "https://github.com/Feyr9z/inventory_system"
 cover: "/images/projects/inventory-system.webp"
 gallery: ["/images/projects/inventory-system-2.webp"]
-order: 3
+order: 4
 year: "2026"
 ---
 

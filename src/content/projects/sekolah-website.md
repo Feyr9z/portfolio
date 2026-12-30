@@ -6,7 +6,7 @@ category: "Web App / CMS"
 stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth.js"]
 repo: "https://github.com/Feyr9z/sekolah-website"
 cover: "/images/projects/sekolah-website.webp"
-order: 2
+order: 3
 year: "2025"
 ---
 

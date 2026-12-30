@@ -7,7 +7,7 @@ stack: ["Next.js", "TypeScript", "SCSS Modules", "Prisma", "MySQL", "Midtrans", 
 repo: "https://github.com/Feyr9z/riam-ensiling-website"
 cover: "/images/projects/riam-ensiling-website.webp"
 gallery: ["/images/projects/riam-ensiling-website-2.webp"]
-order: 1
+order: 2
 year: "2026"
 ---
 

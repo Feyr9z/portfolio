@@ -7,7 +7,7 @@ stack: ["Laravel", "PHP", "Blade", "Tailwind CSS", "Alpine.js", "MySQL", "Midtra
 repo: "https://github.com/Feyr9z/coffee-shop"
 cover: "/images/projects/coffee-shop.webp"
 gallery: ["/images/projects/coffee-shop-2.webp"]
-order: 5
+order: 6
 year: "2025"
 ---
 
