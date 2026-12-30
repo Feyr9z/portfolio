@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#18181b"/>
+  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272a" stroke-width="2"/>
+  <circle cx="56" cy="54" r="5" fill="#3f3f46"/>
+  <circle cx="74" cy="54" r="5" fill="#3f3f46"/>
+  <circle cx="92" cy="54" r="5" fill="#3f3f46"/>
+  <line x1="28" y1="78" x2="772" y2="78" stroke="#27272a" stroke-width="2"/>
+  <text x="64" y="218" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#a1a1aa" letter-spacing="1.5">WEB APP / CMS</text>
+  <text x="64" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="600" fill="#fafafa">School Management System</text>
+  <text x="64" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#71717a">Next.js 15 · Prisma 7 · PostgreSQL · NextAuth</text>
+  <text x="64" y="432" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#52525b">Screenshot preview coming soon</text>
+</svg>

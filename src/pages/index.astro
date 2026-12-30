@@ -1,0 +1,297 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const experiences = [
+  {
+    period: '2025',
+    role: 'Freelance Web Developer',
+    org: 'Independent',
+    summary:
+      'Built an e-commerce coffee shop web application, a school management platform, and a fuzzy-logic anemia classification app.',
+  },
+  {
+    period: '2023',
+    role: 'Intern',
+    org: 'Badan Penelitian dan Pengembangan (Balitbang) Kota Pontianak',
+    summary:
+      'Managed digital archives, entered data into internal information systems, and built an Excel-based tool to streamline research data entry.',
+  },
+  {
+    period: '2022',
+    role: 'Admin & Social Media Manager',
+    org: 'Information Systems Study Program, Universitas Muhammadiyah Pontianak',
+    summary:
+      'Planned digital campaigns and paid ads to increase new student inquiries while supporting academic administration.',
+  },
+];
+
+const skills = [
+  'Laravel',
+  'PHP',
+  'Next.js',
+  'React',
+  'TypeScript',
+  'Vue (Inertia)',
+  'Tailwind CSS',
+  'MySQL',
+  'PostgreSQL',
+  'Prisma',
+  'Python',
+  'Streamlit',
+  'Docker',
+  'Git',
+  'Requirements Analysis',
+  'Database Design',
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="flex flex-col-reverse items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-4">
+      <div class="space-y-1.5">
+        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
+          Muhammad Arief Prasmari
+        </h1>
+        <p class="text-base font-medium text-blue-600 dark:text-blue-400">
+          Information Systems Graduate · Web Developer
+        </p>
+      </div>
+      <p class="max-w-lg text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        I build web applications with Laravel and Next.js.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a
+          href="#projects"
+          class="inline-flex items-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+        >
+          View projects
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+        >
+          Contact
+        </a>
+      </div>
+    </div>
+
+    <img
+      src="/images/avatar.webp"
+      alt="Portrait of Muhammad Arief Prasmari"
+      width="128"
+      height="128"
+      class="h-28 w-28 shrink-0 rounded-full border border-zinc-200 object-cover sm:h-32 sm:w-32 dark:border-zinc-800"
+    />
+  </section>
+
+  <!-- About -->
+  <section id="about" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+      About
+    </h2>
+    <p class="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
+      I am an Information Systems graduate from Universitas Muhammadiyah Pontianak (2025), based in
+      Pontianak, West Kalimantan, Indonesia. My background covers requirements analysis, SQL database
+      design, and full-stack web development using Laravel and Next.js. I have built management
+      information systems, booking platforms, and e-commerce applications, and I enjoy collaborating
+      in teams to deliver practical software that improves day-to-day workflows.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
+    <div class="flex items-baseline justify-between">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+        Projects
+      </h2>
+      <span class="text-xs text-zinc-500 dark:text-zinc-500">{projects.length} selected works</span>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {projects.map((project) => (
+        <article
+          data-project={project.data.slug}
+          class="flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50"
+        >
+          {project.data.cover && (
+            <a href={`/projects/${project.data.slug}/`} class="block overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
+              <img
+                src={project.data.cover}
+                alt={project.data.title}
+                width="800"
+                height="500"
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover"
+              />
+            </a>
+          )}
+
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+              <span>{project.data.category}</span>
+              <span>{project.data.year}</span>
+            </div>
+
+            <h3 class="mt-2 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              <a
+                href={`/projects/${project.data.slug}/`}
+                class="hover:text-blue-600 dark:hover:text-blue-400"
+              >
+                {project.data.title}
+              </a>
+            </h3>
+
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {project.data.summary}
+            </p>
+
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              {project.data.stack.slice(0, 5).map((item) => (
+                <li class="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-5 flex items-center gap-4 border-t border-zinc-100 pt-3.5 text-xs font-medium dark:border-zinc-800">
+              <a
+                href={`/projects/${project.data.slug}/`}
+                class="text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+              >
+                Details →
+              </a>
+              <a
+                href={project.data.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                GitHub
+              </a>
+              {project.data.demo && (
+                <a
+                  href={project.data.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-blue-600 hover:underline dark:text-blue-400"
+                >
+                  Live Demo
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+      Experience
+    </h2>
+    <ol class="mt-6 space-y-6">
+      {experiences.map((item) => (
+        <li class="grid grid-cols-1 gap-1 sm:grid-cols-[80px_1fr] sm:gap-4">
+          <span class="text-sm font-medium text-zinc-500 dark:text-zinc-400">{item.period}</span>
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              {item.role}
+              <span class="font-normal text-zinc-500 dark:text-zinc-400"> · {item.org}</span>
+            </h3>
+            <p class="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {item.summary}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+      Skills
+    </h2>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {skills.map((skill) => (
+        <li class="rounded-md border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+          {skill}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+      Education
+    </h2>
+    <div class="mt-5 grid grid-cols-1 gap-1 sm:grid-cols-[110px_1fr] sm:gap-4">
+      <span class="text-sm font-medium text-zinc-500 dark:text-zinc-400">2020 – 2025</span>
+      <div>
+        <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          B.Sc. (S.Kom) in Information Systems
+        </h3>
+        <p class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+          Universitas Muhammadiyah Pontianak
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+      Contact
+    </h2>
+    <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      Open to junior developer roles and freelance web projects. Reach out directly via email or WhatsApp.
+    </p>
+    <dl class="mt-5 space-y-3 text-sm">
+      <div class="flex flex-col sm:flex-row sm:gap-4">
+        <dt class="w-24 shrink-0 text-zinc-500 dark:text-zinc-400">Email</dt>
+        <dd>
+          <a
+            href="mailto:muhammad.ariefkk@gmail.com"
+            class="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+          >
+            muhammad.ariefkk@gmail.com
+          </a>
+        </dd>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:gap-4">
+        <dt class="w-24 shrink-0 text-zinc-500 dark:text-zinc-400">WhatsApp</dt>
+        <dd>
+          <a
+            href="https://wa.me/62895329169404"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+          >
+            +62 895-3291-69404
+          </a>
+        </dd>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:gap-4">
+        <dt class="w-24 shrink-0 text-zinc-500 dark:text-zinc-400">GitHub</dt>
+        <dd>
+          <a
+            href="https://github.com/Feyr9z"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
+          >
+            github.com/Feyr9z
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </section>
+</BaseLayout>
