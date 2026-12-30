@@ -9,18 +9,18 @@
   }
 
   body {
-    @apply bg-zinc-50 text-zinc-900 antialiased selection:bg-emerald-500/25 selection:text-emerald-950 dark:bg-[#09090b] dark:text-zinc-100 dark:selection:text-emerald-200;
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-cyan-500/25 selection:text-cyan-950 dark:bg-[#060d1f] dark:text-slate-100 dark:selection:text-cyan-200;
   }
 }
 
 /* Subtle engineering dot grid background */
 .bg-grid-pattern {
-  background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(34, 211, 238, 0.16) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 :is(:not(.dark)) .bg-grid-pattern {
-  background-image: radial-gradient(rgba(16, 185, 129, 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(8, 145, 178, 0.18) 1px, transparent 1px);
 }
 
 /* Glassmorphism + Spotlight Bento Card */
@@ -28,16 +28,16 @@
   position: relative;
   overflow: hidden;
   border-radius: 1.25rem;
-  border: 1px solid rgba(228, 228, 231, 0.9);
-  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dark .bento-card {
-  border-color: rgba(39, 39, 42, 0.9);
-  background: rgba(24, 24, 27, 0.62);
+  border-color: rgba(30, 41, 59, 0.95);
+  background: rgba(15, 23, 42, 0.62);
 }
 
 .bento-card::before {
@@ -49,7 +49,7 @@
   transition: opacity 0.3s ease;
   background: radial-gradient(
     420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(16, 185, 129, 0.13),
+    rgba(34, 211, 238, 0.13),
     transparent 45%
   );
 }
@@ -59,34 +59,34 @@
 }
 
 .bento-card:hover {
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: rgba(34, 211, 238, 0.45);
 }
 
 /* Prose styling for project detail pages */
 .prose-modern h2 {
-  @apply mt-8 mb-3 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50;
+  @apply mt-8 mb-3 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50;
 }
 
 .prose-modern h3 {
-  @apply mt-6 mb-2 text-base font-medium text-zinc-900 dark:text-zinc-100;
+  @apply mt-6 mb-2 text-base font-medium text-slate-900 dark:text-slate-100;
 }
 
 .prose-modern p {
-  @apply mb-4 leading-relaxed text-zinc-600 dark:text-zinc-400;
+  @apply mb-4 leading-relaxed text-slate-600 dark:text-slate-400;
 }
 
 .prose-modern ul {
-  @apply mb-5 list-disc space-y-2.5 pl-5 text-zinc-600 dark:text-zinc-400;
+  @apply mb-5 list-disc space-y-2.5 pl-5 text-slate-600 dark:text-slate-400;
 }
 
 .prose-modern li::marker {
-  @apply text-emerald-500;
+  @apply text-cyan-400;
 }
 
 .prose-modern li strong {
-  @apply font-medium text-zinc-900 dark:text-zinc-100;
+  @apply font-medium text-slate-900 dark:text-slate-100;
 }
 
 .prose-modern code {
-  @apply rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.85em] text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-300;
+  @apply rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-700 dark:border-slate-800 dark:bg-slate-900 dark:text-cyan-300;
 }

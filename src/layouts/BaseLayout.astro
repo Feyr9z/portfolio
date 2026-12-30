@@ -69,33 +69,34 @@ const commandProjects = (await getCollection('projects'))
     </script>
   </head>
   <body class="relative min-h-screen flex flex-col overflow-x-hidden">
-    <!-- Ambient emerald glow & subtle dot grid -->
+    <!-- Ambient dark blue + cyan glow & subtle dot grid -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
-      <div class="bg-grid-pattern absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_55%,transparent_100%)]"></div>
-      <div class="absolute left-1/2 top-[-140px] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-[130px] dark:bg-emerald-500/14"></div>
+      <div class="bg-grid-pattern absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_55%,transparent_100%)]"></div>
+      <div class="absolute left-1/2 top-[-150px] h-[440px] w-[780px] -translate-x-1/2 rounded-full bg-cyan-500/15 blur-[135px] dark:bg-cyan-500/14"></div>
+      <div class="absolute right-[-120px] top-[260px] h-[360px] w-[420px] rounded-full bg-blue-600/10 blur-[120px] dark:bg-blue-600/15"></div>
     </div>
 
     <!-- Sticky glass header -->
-    <header class="sticky top-0 z-40 border-b border-zinc-200/70 bg-zinc-50/75 backdrop-blur-xl dark:border-zinc-800/70 dark:bg-[#09090b]/75">
+    <header class="sticky top-0 z-40 border-b border-slate-200/75 bg-slate-50/75 backdrop-blur-xl dark:border-slate-800/80 dark:bg-[#060d1f]/75">
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
         <a
           href="/"
-          class="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+          class="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100"
         >
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-700 transition group-hover:border-emerald-500/60 group-hover:bg-emerald-500/20 dark:text-emerald-300">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/35 bg-cyan-500/10 font-mono text-xs font-bold text-cyan-700 transition group-hover:border-cyan-400/70 group-hover:bg-cyan-500/20 dark:text-cyan-300">
             AP
           </span>
           <span class="hidden sm:inline">prasmari.my.id</span>
         </a>
 
-        <nav class="flex items-center gap-1 sm:gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-          <a href="/#proyek" class="rounded-lg px-2.5 py-1.5 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">
+        <nav class="flex items-center gap-1 sm:gap-2 text-sm text-slate-600 dark:text-slate-400">
+          <a href="/#proyek" class="rounded-lg px-2.5 py-1.5 transition hover:bg-slate-200/60 hover:text-slate-900 dark:hover:bg-slate-800/70 dark:hover:text-slate-100">
             Proyek
           </a>
-          <a href="/#pengalaman" class="hidden sm:inline-block rounded-lg px-2.5 py-1.5 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">
+          <a href="/#pengalaman" class="hidden sm:inline-block rounded-lg px-2.5 py-1.5 transition hover:bg-slate-200/60 hover:text-slate-900 dark:hover:bg-slate-800/70 dark:hover:text-slate-100">
             Pengalaman
           </a>
-          <a href="/#kontak" class="rounded-lg px-2.5 py-1.5 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">
+          <a href="/#kontak" class="rounded-lg px-2.5 py-1.5 transition hover:bg-slate-200/60 hover:text-slate-900 dark:hover:bg-slate-800/70 dark:hover:text-slate-100">
             Kontak
           </a>
 
@@ -103,14 +104,14 @@ const commandProjects = (await getCollection('projects'))
             type="button"
             data-open-cmd
             aria-label="Buka Command Palette"
-            class="ml-1 inline-flex items-center gap-2 rounded-lg border border-zinc-200/90 bg-white/80 px-2.5 py-1.5 text-xs text-zinc-600 transition hover:border-emerald-500/50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300"
+            class="ml-1 inline-flex items-center gap-2 rounded-lg border border-slate-200/90 bg-white/80 px-2.5 py-1.5 text-xs text-slate-600 transition hover:border-cyan-500/50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300"
           >
-            <svg class="h-3.5 w-3.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-3.5 w-3.5 text-cyan-500 dark:text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
             <span class="hidden md:inline">Cari</span>
-            <kbd class="rounded border border-zinc-200 bg-zinc-100 px-1 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
+            <kbd class="rounded border border-slate-200 bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
               Ctrl K
             </kbd>
           </button>
@@ -119,7 +120,7 @@ const commandProjects = (await getCollection('projects'))
             id="theme-toggle"
             type="button"
             aria-label="Ganti tema warna"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/90 bg-white/80 text-zinc-600 transition hover:border-emerald-500/50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 bg-white/80 text-slate-600 transition hover:border-cyan-500/50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300"
           >
             <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
@@ -137,18 +138,18 @@ const commandProjects = (await getCollection('projects'))
       <slot />
     </main>
 
-    <footer class="border-t border-zinc-200/70 dark:border-zinc-800/70">
-      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer class="border-t border-slate-200/75 dark:border-slate-800/80">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>© {new Date().getFullYear()} Muhammad Arief Prasmari, S.Kom.</p>
         <div class="flex items-center gap-4">
-          <button type="button" data-open-cmd class="hover:text-emerald-600 dark:hover:text-emerald-400">
+          <button type="button" data-open-cmd class="hover:text-cyan-600 dark:hover:text-cyan-400">
             Pintasan Ctrl+K
           </button>
           <a
             href="https://github.com/Feyr9z"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-emerald-600 dark:hover:text-emerald-400"
+            class="hover:text-cyan-600 dark:hover:text-cyan-400"
           >
             github.com/Feyr9z
           </a>
@@ -163,7 +164,7 @@ const commandProjects = (await getCollection('projects'))
       id="copy-toast"
       role="status"
       aria-live="polite"
-      class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-2 rounded-xl border border-emerald-500/30 bg-zinc-900/95 px-4 py-2.5 text-xs font-medium text-emerald-300 opacity-0 shadow-lg backdrop-blur-md transition duration-200"
+      class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-2 rounded-xl border border-cyan-500/35 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-cyan-300 opacity-0 shadow-lg backdrop-blur-md transition duration-200"
     >
       Email disalin: muhammad.ariefkk@gmail.com
     </div>
@@ -174,7 +175,6 @@ const commandProjects = (await getCollection('projects'))
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
       });
 
-      // Spotlight hover coordinates for bento cards
       document.querySelectorAll('.bento-card').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const rect = card.getBoundingClientRect();
