@@ -76,11 +76,28 @@ const { Content } = await render(project);
       <div class="bento-card mt-6 overflow-hidden">
         <img
           src={project.data.cover}
-          alt={project.data.title}
-          width="800"
-          height="500"
-          class="aspect-[16/10] w-full object-cover"
+          alt={`Tampilan utama ${project.data.title}`}
+          width="1200"
+          height="750"
+          class="aspect-[16/10] w-full object-cover object-top"
         />
+      </div>
+    )}
+
+    {project.data.gallery && project.data.gallery.length > 0 && (
+      <div class="mt-4 grid grid-cols-1 gap-4">
+        {project.data.gallery.map((img, i) => (
+          <div class="bento-card overflow-hidden">
+            <img
+              src={img}
+              alt={`Tampilan tambahan ${i + 1} — ${project.data.title}`}
+              width="1200"
+              height="750"
+              loading="lazy"
+              class="aspect-[16/10] w-full object-cover object-top"
+            />
+          </div>
+        ))}
       </div>
     )}
 

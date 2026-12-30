@@ -5,7 +5,8 @@ summary: "Sistem pendukung keputusan klinis untuk membantu diagnosis penyakit ku
 category: "Sistem Pendukung Keputusan"
 stack: ["Laravel", "Vue", "Inertia.js", "Tailwind CSS", "MySQL", "Docker"]
 repo: "https://github.com/Feyr9z/spk-diagnosis-penyakit-kulit"
-cover: "/images/projects/spk-diagnosis-penyakit-kulit.svg"
+cover: "/images/projects/spk-diagnosis-penyakit-kulit.webp"
+gallery: ["/images/projects/spk-diagnosis-penyakit-kulit-2.webp"]
 order: 4
 year: "2025"
 ---

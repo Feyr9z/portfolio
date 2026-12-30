@@ -5,7 +5,7 @@ summary: "Aplikasi interaktif Python & Streamlit untuk mengklasifikasikan jenis 
 category: "Fuzzy Logic / Python"
 stack: ["Python", "Streamlit", "scikit-fuzzy", "Plotly", "Pandas", "NumPy"]
 repo: "https://github.com/Feyr9z/klasifikasi-anemia-streamlit"
-cover: "/images/projects/klasifikasi-anemia-streamlit.svg"
+cover: "/images/projects/klasifikasi-anemia-streamlit.webp"
 order: 6
 year: "2025"
 ---

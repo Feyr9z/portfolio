@@ -5,7 +5,7 @@ summary: "Platform web profil sekolah dan CMS administrasi lengkap dengan publik
 category: "Web App / CMS"
 stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth.js"]
 repo: "https://github.com/Feyr9z/sekolah-website"
-cover: "/images/projects/sekolah-website.svg"
+cover: "/images/projects/sekolah-website.webp"
 order: 2
 year: "2025"
 ---

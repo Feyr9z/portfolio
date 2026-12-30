@@ -5,7 +5,8 @@ summary: "Platform informasi wisata dan pemesanan tiket masuk serta gazebo tepi 
 category: "Web App / Booking"
 stack: ["Next.js", "TypeScript", "SCSS Modules", "Prisma", "MySQL", "Midtrans", "Docker"]
 repo: "https://github.com/Feyr9z/riam-ensiling-website"
-cover: "/images/projects/riam-ensiling-website.svg"
+cover: "/images/projects/riam-ensiling-website.webp"
+gallery: ["/images/projects/riam-ensiling-website-2.webp"]
 order: 1
 year: "2026"
 ---

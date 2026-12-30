@@ -5,7 +5,8 @@ summary: "Aplikasi web coffee shop dengan katalog menu, keranjang belanja, reser
 category: "E-Commerce"
 stack: ["Laravel", "PHP", "Blade", "Tailwind CSS", "Alpine.js", "MySQL", "Midtrans"]
 repo: "https://github.com/Feyr9z/coffee-shop"
-cover: "/images/projects/coffee-shop.svg"
+cover: "/images/projects/coffee-shop.webp"
+gallery: ["/images/projects/coffee-shop-2.webp"]
 order: 5
 year: "2025"
 ---

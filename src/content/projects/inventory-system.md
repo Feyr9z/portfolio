@@ -5,7 +5,8 @@ summary: "Sistem informasi gudang multi-peran dengan alokasi stok keluar metode 
 category: "Sistem Informasi"
 stack: ["Laravel", "PHP", "Blade", "Tailwind CSS", "PostgreSQL", "Vite"]
 repo: "https://github.com/Feyr9z/inventory_system"
-cover: "/images/projects/inventory-system.svg"
+cover: "/images/projects/inventory-system.webp"
+gallery: ["/images/projects/inventory-system-2.webp"]
 order: 3
 year: "2026"
 ---
