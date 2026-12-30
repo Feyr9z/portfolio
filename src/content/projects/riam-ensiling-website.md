@@ -1,7 +1,7 @@
 ---
-title: "Riam Ensiling — Tourism & Booking Platform"
+title: "Riam Ensiling — Portal Wisata & Pemesanan Tiket"
 slug: "riam-ensiling-website"
-summary: "Tourism information portal and online entrance ticket & riverside gazebo booking system with Midtrans Snap sandbox checkout."
+summary: "Platform informasi wisata dan pemesanan tiket masuk serta gazebo tepi sungai secara online dengan checkout Midtrans Snap Sandbox."
 category: "Web App / Booking"
 stack: ["Next.js", "TypeScript", "SCSS Modules", "Prisma", "MySQL", "Midtrans", "Docker"]
 repo: "https://github.com/Feyr9z/riam-ensiling-website"
@@ -10,20 +10,20 @@ order: 1
 year: "2026"
 ---
 
-## Overview
+## Ringkasan
 
-A web platform for **Riam Ensiling**, a nature tourism destination in Desa Lumut, Sanggau Regency, West Kalimantan. Visitors can browse attractions, facilities, and pricing, then book entrance tickets or riverside gazebos online without registering an account.
+Platform web resmi untuk destinasi wisata alam **Riam Ensiling** di Desa Lumut, Kabupaten Sanggau, Kalimantan Barat. Pengunjung dapat menjelajahi atraksi, fasilitas, dan tarif, lalu memesan tiket masuk atau sewa gazebo tepi sungai tanpa perlu membuat akun.
 
-## Key Features
+## Fitur Utama
 
-- **Guest Checkout & Booking Lookup**: Visitors book with name, WhatsApp number, and visit date, then check booking status and e-tickets anytime via `/cek-pemesanan`.
-- **Double-Booking Prevention**: Uses database transactions to ensure the same gazebo cannot be booked twice on the same date.
-- **Server-Side Price Validation**: Recalculates order totals on the server from database rates before initiating payment.
-- **Midtrans Snap Sandbox Integration**: Supports QRIS, e-wallets, and Virtual Account payment flows in sandbox mode with webhook status synchronization.
-- **Admin Control Panel**: Protected by HTTP-only encrypted sessions (`iron-session` + `bcryptjs`) for managing attractions, facilities, gallery items, tickets, gazebos, and booking lifecycle rules.
+- **Pemesanan Tanpa Registrasi (Guest Checkout)**: Wisatawan cukup mengisi nama, nomor WhatsApp, dan tanggal kunjungan, lalu memantau status pesanan dan e-tiket melalui `/cek-pemesanan`.
+- **Proteksi Double-Booking Gazebo**: Memanfaatkan transaksi database agar gazebo yang sama tidak dapat dipesan ganda pada tanggal kunjungan yang sama.
+- **Kalkulasi Harga Server-Side**: Total biaya dihitung ulang di sisi server langsung dari database untuk mencegah manipulasi dari sisi browser.
+- **Integrasi Midtrans Snap Sandbox**: Mendukung pembayaran QRIS, e-wallet, dan Virtual Account lengkap dengan sinkronisasi status via webhook.
+- **Panel Admin Terproteksi**: Menggunakan cookie HTTP-only terenkripsi (`iron-session` + `bcryptjs`) untuk mengelola atraksi, fasilitas, galeri foto, tiket, gazebo, dan alur status pemesanan.
 
-## Technical Notes
+## Catatan Teknis
 
-- Built with Next.js App Router, strict TypeScript, and custom SCSS Modules design tokens (no UI utility framework).
-- Uses Prisma ORM with MySQL 8.0 and Zod schema validation.
-- Packaged with multi-stage `Dockerfile` and `docker-compose.yml` for local hybrid or containerized deployment.
+- Dibangun dengan Next.js App Router, TypeScript mode ketat, dan SCSS Modules dengan design tokens kustom.
+- Menggunakan Prisma ORM dengan MySQL 8.0 serta validasi skema Zod.
+- Dilengkapi multi-stage `Dockerfile` dan `docker-compose.yml` untuk pengembangan lokal maupun deployment kontainer.

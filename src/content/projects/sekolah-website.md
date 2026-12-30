@@ -1,7 +1,7 @@
 ---
-title: "School Management System"
+title: "Website & Sistem Manajemen Sekolah"
 slug: "sekolah-website"
-summary: "School website and administration CMS featuring news, event agenda, online student admissions (PPDB), and a first-time setup wizard."
+summary: "Platform web profil sekolah dan CMS administrasi lengkap dengan publikasi berita, agenda kegiatan, PPDB online, serta setup wizard awal."
 category: "Web App / CMS"
 stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth.js"]
 repo: "https://github.com/Feyr9z/sekolah-website"
@@ -10,19 +10,19 @@ order: 2
 year: "2025"
 ---
 
-## Overview
+## Ringkasan
 
-A school website and content management platform built to help schools publish news, maintain event schedules, present institutional profiles, and manage online new student admissions (PPDB).
+Sistem informasi dan manajemen website sekolah modern untuk mempublikasikan profil sekolah, berita, jadwal agenda, serta mengelola pendaftaran peserta didik baru (PPDB) secara daring.
 
-## Key Features
+## Fitur Utama
 
-- **First-Time Setup Wizard**: Guides initial installation to create the first administrator account with password strength checks instead of shipping insecure default credentials.
-- **Role-Based Admin Dashboard**: Separates Super Admin and Admin responsibilities with NextAuth.js session authentication and in-app password management.
-- **Content Management**: Manage school profile information, categorized news articles with images, and upcoming school agenda items.
-- **Online Admissions (PPDB)**: Public student registration form, applicant status tracking (`Pending`, `Accepted`, `Rejected`), and configurable registration periods and quotas.
+- **Setup Wizard Instalasi Awal**: Membuat akun administrator pertama secara aman saat instalasi tanpa kredensial default yang rentan, dilengkapi indikator kekuatan kata sandi.
+- **Dashboard Admin Berbasis Peran**: Pemisahan hak akses Super Admin dan Admin menggunakan autentikasi sesi NextAuth.js serta fitur ubah password di dalam dashboard.
+- **Manajemen Konten Sekolah**: Pengelolaan profil sekolah, berita berkategori dengan unggahan gambar, dan agenda kegiatan sekolah.
+- **PPDB Online**: Formulir pendaftaran calon siswa, pelacakan status pendaftar (`Pending`, `Diterima`, `Ditolak`), serta pengaturan periode dan kuota penerimaan.
 
-## Technical Notes
+## Catatan Teknis
 
-- Built with Next.js 15 App Router, Server Actions, TypeScript, Tailwind CSS, and shadcn/ui components.
-- Uses React Hook Form and Zod for client and server form validation.
-- Backed by PostgreSQL and Prisma 7 with pnpm workspace tooling.
+- Dibangun dengan Next.js 15 App Router, Server Actions, TypeScript, Tailwind CSS, dan komponen shadcn/ui.
+- Validasi formulir memakai React Hook Form dan Zod.
+- Menggunakan PostgreSQL dan Prisma 7 dengan manajemen paket pnpm.

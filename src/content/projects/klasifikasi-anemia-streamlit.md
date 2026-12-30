@@ -1,7 +1,7 @@
 ---
-title: "Anemia Classification (Fuzzy Mamdani)"
+title: "Klasifikasi Anemia (Fuzzy Mamdani)"
 slug: "klasifikasi-anemia-streamlit"
-summary: "Interactive Python & Streamlit web app classifying anemia types and severity levels from Hb, MCV, and MCHC values using Fuzzy Mamdani logic."
+summary: "Aplikasi interaktif Python & Streamlit untuk mengklasifikasikan jenis dan tingkat keparahan anemia dari nilai Hb, MCV, dan MCHC berbasis logika Fuzzy Mamdani."
 category: "Fuzzy Logic / Python"
 stack: ["Python", "Streamlit", "scikit-fuzzy", "Plotly", "Pandas", "NumPy"]
 repo: "https://github.com/Feyr9z/klasifikasi-anemia-streamlit"
@@ -10,18 +10,18 @@ order: 6
 year: "2025"
 ---
 
-## Overview
+## Ringkasan
 
-An educational and simulation web application that applies **Fuzzy Mamdani** inference to classify anemia morphology and severity based on standard hematology parameters.
+Aplikasi edukatif dan simulatif berbasis web yang menerapkan inferensi **Logika Fuzzy Mamdani** untuk mengklasifikasikan morfologi jenis anemia dan tingkat keparahannya dari parameter hematologi.
 
-## Key Features
+## Fitur Utama
 
-- **Lab Parameter Input**: Evaluates Hemoglobin (Hb), Mean Corpuscular Volume (MCV), and Mean Corpuscular Hemoglobin Concentration (MCHC).
-- **Type & Severity Classification**: Classifies patterns (Microcytic Hypochromic, Microcytic Normochromic, Normocytic Normochromic, Macrocytic) and severity levels (Normal, Mild, Moderate, Severe).
-- **Fuzzy & Distribution Charts**: Visualizes fuzzy membership functions, radar charts, and patient position against simulated distributions using Plotly.
-- **Medical Reference Guide**: Presents WHO reference thresholds and hematology background alongside an educational disclaimer.
+- **Analisis Parameter Laboratorium**: Menerima input Hemoglobin (Hb), Mean Corpuscular Volume (MCV), dan Mean Corpuscular Hemoglobin Concentration (MCHC).
+- **Klasifikasi Jenis & Keparahan**: Mengidentifikasi pola Mikrositik Hipokromik, Mikrositik Normokromik, Normositik Normokromik, dan Makrositik serta tingkat keparahan Normal, Ringan, Sedang, dan Berat.
+- **Visualisasi Interaktif Plotly**: Menampilkan kurva fungsi keanggotaan fuzzy, radar chart, dan posisi pasien pada grafik distribusi data simulasi.
+- **Referensi Medis**: Menyediakan nilai normal rujukan WHO dan literatur hematologi disertai catatan edukatif.
 
-## Technical Notes
+## Catatan Teknis
 
-- Built with Python, Streamlit, `scikit-fuzzy`, NumPy, Pandas, and Plotly.
-- Designed to deploy directly to Streamlit Community Cloud with Python 3.11.
+- Dibangun menggunakan Python, Streamlit, `scikit-fuzzy`, NumPy, Pandas, dan Plotly.
+- Siap di-deploy langsung ke Streamlit Community Cloud dengan Python 3.11.

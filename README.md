@@ -1,15 +1,15 @@
-# Muhammad Arief Prasmari — Personal Portfolio
+# Muhammad Arief Prasmari, S.Kom. — Web Portofolio
 
-Minimal personal portfolio website built with **Astro** and **Tailwind CSS**, hosted on Cloudflare Pages at [prasmari.my.id](https://prasmari.my.id).
+Website portofolio pribadi bergaya **Bento Grid Modern** dengan efek *glassmorphism*, *spotlight*, tema gelap bawaan beraksen emerald, dan **Command Palette (`Ctrl+K`)**. Dibangun menggunakan **Astro** dan **Tailwind CSS v4** untuk domain [prasmari.my.id](https://prasmari.my.id).
 
-## Local Development
+## Pengembangan Lokal
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build & Type Check
+## Pengecekan & Build
 
 ```bash
 npx astro check
@@ -17,6 +17,8 @@ npm run build
 npm run preview
 ```
 
-## Adding or Updating Projects
+## Struktur Proyek
 
-Project entries live in `src/content/projects/*.md` and follow the schema in `src/content.config.ts`. Cover images live in `public/images/projects/`.
+- Data proyek: `src/content/projects/*.md` (skema di `src/content.config.ts`)
+- Gambar pratinjau / screenshot: `public/images/projects/`
+- Command Palette: `src/components/CommandPalette.astro`

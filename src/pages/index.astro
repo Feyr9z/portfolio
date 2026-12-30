@@ -10,178 +10,278 @@ const experiences = [
   {
     period: '2025',
     role: 'Freelance Web Developer',
-    org: 'Independent',
+    org: 'Independen',
     summary:
-      'Built an e-commerce coffee shop web application, a school management platform, and a fuzzy-logic anemia classification app.',
+      'Membangun aplikasi web e-commerce coffee shop, platform manajemen website sekolah & PPDB, serta aplikasi klasifikasi berbasis data mining / fuzzy logic.',
   },
   {
     period: '2023',
-    role: 'Intern',
+    role: 'Magang (Intern)',
     org: 'Badan Penelitian dan Pengembangan (Balitbang) Kota Pontianak',
     summary:
-      'Managed digital archives, entered data into internal information systems, and built an Excel-based tool to streamline research data entry.',
+      'Mengelola arsip digital, menginput data ke sistem informasi internal, serta membuat aplikasi input data berbasis Microsoft Excel untuk mempermudah pengolahan data penelitian.',
   },
   {
     period: '2022',
     role: 'Admin & Social Media Manager',
-    org: 'Information Systems Study Program, Universitas Muhammadiyah Pontianak',
+    org: 'Prodi Sistem Informasi — Universitas Muhammadiyah Pontianak',
     summary:
-      'Planned digital campaigns and paid ads to increase new student inquiries while supporting academic administration.',
+      'Merancang kampanye pemasaran digital dan iklan berbayar untuk meningkatkan pendaftaran mahasiswa baru sekaligus membantu administrasi operasional program studi.',
   },
 ];
 
-const skills = [
-  'Laravel',
-  'PHP',
-  'Next.js',
-  'React',
-  'TypeScript',
-  'Vue (Inertia)',
-  'Tailwind CSS',
-  'MySQL',
-  'PostgreSQL',
-  'Prisma',
-  'Python',
-  'Streamlit',
-  'Docker',
-  'Git',
-  'Requirements Analysis',
-  'Database Design',
+const skillGroups = [
+  {
+    label: 'Backend & Database',
+    items: ['Laravel', 'PHP', 'MySQL', 'PostgreSQL', 'Prisma ORM'],
+  },
+  {
+    label: 'Frontend & UI',
+    items: ['Next.js', 'React', 'TypeScript', 'Vue (Inertia)', 'Tailwind CSS', 'SCSS'],
+  },
+  {
+    label: 'Data, DevOps & Analisis',
+    items: ['Python', 'Streamlit', 'Docker', 'Git', 'Analisis Kebutuhan', 'Desain Basis Data'],
+  },
 ];
+
+const coreStack = ['Laravel', 'Next.js', 'TypeScript', 'PHP', 'PostgreSQL', 'MySQL', 'Python', 'Docker'];
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="flex flex-col-reverse items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
-    <div class="space-y-4">
-      <div class="space-y-1.5">
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
-          Muhammad Arief Prasmari
+  <!-- Hero Bento Grid -->
+  <section class="grid grid-cols-1 gap-4 md:grid-cols-12">
+    <!-- Main Hero Card -->
+    <div class="bento-card flex flex-col justify-between p-7 sm:p-9 md:col-span-8">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          Terbuka untuk peluang kerja &amp; proyek web
+        </div>
+
+        <h1 class="mt-6 text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl sm:leading-[1.12] dark:text-zinc-50">
+          Muhammad Arief Prasmari,
+          <span class="bg-gradient-to-r from-emerald-500 to-teal-400 bg-clip-text text-transparent">
+            S.Kom.
+          </span>
         </h1>
-        <p class="text-base font-medium text-blue-600 dark:text-blue-400">
-          Information Systems Graduate · Web Developer
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+          Lulusan <strong class="font-medium text-zinc-900 dark:text-zinc-200">S1 Sistem Informasi</strong> &amp; Web Developer yang berfokus membangun sistem informasi manajemen, platform pemesanan, dan aplikasi web modern dengan Laravel serta Next.js.
         </p>
       </div>
-      <p class="max-w-lg text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-        I build web applications with Laravel and Next.js.
-      </p>
-      <div class="flex flex-wrap gap-3 pt-1">
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
         <a
-          href="#projects"
-          class="inline-flex items-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          href="#proyek"
+          class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
         >
-          View projects
+          Lihat Proyek
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14m-7-7 7 7-7 7" />
+          </svg>
         </a>
         <a
-          href="#contact"
-          class="inline-flex items-center rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+          href="#kontak"
+          class="inline-flex items-center rounded-xl border border-zinc-300 bg-white/70 px-5 py-2.5 text-sm font-medium text-zinc-800 transition hover:border-emerald-500/50 hover:text-emerald-700 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
         >
-          Contact
+          Hubungi Saya
         </a>
+        <button
+          type="button"
+          data-open-cmd
+          class="ml-auto hidden items-center gap-1.5 text-xs text-zinc-500 transition hover:text-emerald-600 sm:inline-flex dark:text-zinc-500 dark:hover:text-emerald-400"
+        >
+          <span>Navigasi cepat</span>
+          <kbd class="rounded border border-zinc-300 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+            Ctrl+K
+          </kbd>
+        </button>
       </div>
     </div>
 
-    <img
-      src="/images/avatar.webp"
-      alt="Portrait of Muhammad Arief Prasmari"
-      width="128"
-      height="128"
-      class="h-28 w-28 shrink-0 rounded-full border border-zinc-200 object-cover sm:h-32 sm:w-32 dark:border-zinc-800"
-    />
-  </section>
+    <!-- Right Column Stacked Bento Cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-4 md:grid-cols-1">
+      <!-- Education & Location Card -->
+      <div class="bento-card flex flex-col justify-between p-6">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Pendidikan
+          </span>
+          <span class="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+            2020 – 2025
+          </span>
+        </div>
+        <div class="mt-4">
+          <h2 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            Sarjana Komputer (S.Kom.)
+          </h2>
+          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            S1 Sistem Informasi · Universitas Muhammadiyah Pontianak
+          </p>
+        </div>
+        <div class="mt-4 flex items-center gap-2 border-t border-zinc-200/80 pt-3 text-xs text-zinc-500 dark:border-zinc-800">
+          <svg class="h-3.5 w-3.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Pontianak, Kalimantan Barat
+        </div>
+      </div>
 
-  <!-- About -->
-  <section id="about" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-      About
-    </h2>
-    <p class="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">
-      I am an Information Systems graduate from Universitas Muhammadiyah Pontianak (2025), based in
-      Pontianak, West Kalimantan, Indonesia. My background covers requirements analysis, SQL database
-      design, and full-stack web development using Laravel and Next.js. I have built management
-      information systems, booking platforms, and e-commerce applications, and I enjoy collaborating
-      in teams to deliver practical software that improves day-to-day workflows.
-    </p>
-  </section>
-
-  <!-- Projects -->
-  <section id="projects" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
-    <div class="flex items-baseline justify-between">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-        Projects
-      </h2>
-      <span class="text-xs text-zinc-500 dark:text-zinc-500">{projects.length} selected works</span>
+      <!-- Highlights Card -->
+      <div class="bento-card flex flex-col justify-between p-6">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          Ringkasan Karya
+        </span>
+        <div class="mt-3 grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+            <p class="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{projects.length}</p>
+            <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">Proyek Publik</p>
+          </div>
+          <div class="rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+            <p class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">3+</p>
+            <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">Stack Utama</p>
+          </div>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+          Mencakup Web App, E-Commerce, Sistem Inventoris FIFO, hingga SPK &amp; Fuzzy Logic.
+        </p>
+      </div>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-      {projects.map((project) => (
+    <!-- Second Row Bento: About + Core Stack -->
+    <div class="bento-card p-6 sm:p-7 md:col-span-7">
+      <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Tentang Saya
+      </span>
+      <p class="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-400">
+        Saya memiliki dasar kuat di bidang <strong class="font-medium text-zinc-900 dark:text-zinc-200">analisis kebutuhan sistem</strong>,
+        perancangan basis data SQL, dan pengembangan web full-stack. Terbiasa bekerja dalam tim,
+        berkomunikasi secara efektif, serta senang merancang solusi perangkat lunak praktis untuk
+        meningkatkan efisiensi operasional bisnis dan institusi.
+      </p>
+    </div>
+
+    <div class="bento-card p-6 sm:p-7 md:col-span-5">
+      <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Teknologi Utama
+      </span>
+      <ul class="mt-3.5 flex flex-wrap gap-2">
+        {coreStack.map((tech) => (
+          <li class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-zinc-50/90 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects Bento Grid -->
+  <section id="proyek" class="mt-16 scroll-mt-24">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          Portofolio
+        </span>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+          Proyek Pilihan
+        </h2>
+      </div>
+      <p class="text-sm text-zinc-500 dark:text-zinc-400">
+        {projects.length} aplikasi web &amp; sistem informasi di GitHub
+      </p>
+    </div>
+
+    <div class="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
+      {projects.map((project, index) => (
         <article
           data-project={project.data.slug}
-          class="flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/50"
+          class:list={[
+            'bento-card group flex flex-col',
+            index === 0 ? 'md:col-span-2 md:grid md:grid-cols-12' : '',
+          ]}
         >
           {project.data.cover && (
-            <a href={`/projects/${project.data.slug}/`} class="block overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
+            <a
+              href={`/projects/${project.data.slug}/`}
+              class:list={[
+                'block overflow-hidden border-zinc-200/80 dark:border-zinc-800/80',
+                index === 0 ? 'border-b md:col-span-6 md:border-b-0 md:border-r' : 'border-b',
+              ]}
+            >
               <img
                 src={project.data.cover}
                 alt={project.data.title}
                 width="800"
                 height="500"
-                loading="lazy"
-                class="aspect-[16/10] w-full object-cover"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                class="aspect-[16/10] h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
               />
             </a>
           )}
 
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
-              <span>{project.data.category}</span>
-              <span>{project.data.year}</span>
+          <div
+            class:list={[
+              'flex flex-1 flex-col justify-between p-6',
+              index === 0 ? 'md:col-span-6 md:p-7' : '',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+                  {project.data.category}
+                </span>
+                <span class="font-mono text-zinc-500">{project.data.year}</span>
+              </div>
+
+              <h3 class="mt-3.5 text-lg font-semibold tracking-tight text-zinc-900 transition group-hover:text-emerald-600 dark:text-zinc-50 dark:group-hover:text-emerald-400">
+                <a href={`/projects/${project.data.slug}/`}>
+                  {project.data.title}
+                </a>
+              </h3>
+
+              <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {project.data.summary}
+              </p>
+
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                {project.data.stack.slice(0, index === 0 ? 7 : 5).map((item) => (
+                  <li class="rounded-md border border-zinc-200/80 bg-zinc-100/80 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <h3 class="mt-2 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <div class="mt-6 flex items-center gap-4 border-t border-zinc-200/70 pt-4 text-xs font-medium dark:border-zinc-800/80">
               <a
                 href={`/projects/${project.data.slug}/`}
-                class="hover:text-blue-600 dark:hover:text-blue-400"
+                class="inline-flex items-center gap-1 text-emerald-700 transition hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
               >
-                {project.data.title}
-              </a>
-            </h3>
-
-            <p class="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {project.data.summary}
-            </p>
-
-            <ul class="mt-4 flex flex-wrap gap-1.5">
-              {project.data.stack.slice(0, 5).map((item) => (
-                <li class="rounded bg-zinc-100 px-2 py-0.5 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <div class="mt-5 flex items-center gap-4 border-t border-zinc-100 pt-3.5 text-xs font-medium dark:border-zinc-800">
-              <a
-                href={`/projects/${project.data.slug}/`}
-                class="text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
-              >
-                Details →
+                Detail Proyek
+                <span aria-hidden="true">→</span>
               </a>
               <a
                 href={project.data.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                class="text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
-                GitHub
+                Kode GitHub
               </a>
               {project.data.demo && (
                 <a
                   href={project.data.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-blue-600 hover:underline dark:text-blue-400"
+                  class="ml-auto inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2.5 py-1 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300"
                 >
-                  Live Demo
+                  Live Demo ↗
                 </a>
               )}
             </div>
@@ -191,107 +291,114 @@ const skills = [
     </div>
   </section>
 
-  <!-- Experience -->
-  <section id="experience" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-      Experience
-    </h2>
-    <ol class="mt-6 space-y-6">
-      {experiences.map((item) => (
-        <li class="grid grid-cols-1 gap-1 sm:grid-cols-[80px_1fr] sm:gap-4">
-          <span class="text-sm font-medium text-zinc-500 dark:text-zinc-400">{item.period}</span>
-          <div>
-            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+  <!-- Experience & Skills Bento Section -->
+  <section id="pengalaman" class="mt-16 scroll-mt-24 grid grid-cols-1 gap-5 lg:grid-cols-12">
+    <!-- Experience Card -->
+    <div class="bento-card p-6 sm:p-8 lg:col-span-7">
+      <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Perjalanan
+      </span>
+      <h2 class="mt-1 text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-50">
+        Pengalaman
+      </h2>
+
+      <ol class="mt-6 space-y-6 border-l border-zinc-200 pl-5 dark:border-zinc-800">
+        {experiences.map((item) => (
+          <li class="relative">
+            <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-zinc-50 bg-emerald-500 dark:border-zinc-950"></span>
+            <span class="font-mono text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              {item.period}
+            </span>
+            <h3 class="mt-0.5 text-sm font-semibold text-zinc-900 sm:text-base dark:text-zinc-100">
               {item.role}
-              <span class="font-normal text-zinc-500 dark:text-zinc-400"> · {item.org}</span>
             </h3>
-            <p class="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400">{item.org}</p>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               {item.summary}
             </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <!-- Skills Card -->
+    <div class="bento-card p-6 sm:p-8 lg:col-span-5">
+      <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        Kompetensi
+      </span>
+      <h2 class="mt-1 text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-50">
+        Keahlian Teknis
+      </h2>
+
+      <div class="mt-6 space-y-5">
+        {skillGroups.map((group) => (
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              {group.label}
+            </h3>
+            <ul class="mt-2.5 flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <li class="rounded-lg border border-zinc-200/90 bg-zinc-50/90 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-300">
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- Skills -->
-  <section id="skills" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-      Skills
-    </h2>
-    <ul class="mt-5 flex flex-wrap gap-2">
-      {skills.map((skill) => (
-        <li class="rounded-md border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-          {skill}
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- Education -->
-  <section id="education" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-      Education
-    </h2>
-    <div class="mt-5 grid grid-cols-1 gap-1 sm:grid-cols-[110px_1fr] sm:gap-4">
-      <span class="text-sm font-medium text-zinc-500 dark:text-zinc-400">2020 – 2025</span>
-      <div>
-        <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-          B.Sc. (S.Kom) in Information Systems
-        </h3>
-        <p class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-          Universitas Muhammadiyah Pontianak
-        </p>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="mt-16 border-t border-zinc-200/80 pt-12 dark:border-zinc-800/80">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-      Contact
-    </h2>
-    <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-      Open to junior developer roles and freelance web projects. Reach out directly via email or WhatsApp.
-    </p>
-    <dl class="mt-5 space-y-3 text-sm">
-      <div class="flex flex-col sm:flex-row sm:gap-4">
-        <dt class="w-24 shrink-0 text-zinc-500 dark:text-zinc-400">Email</dt>
-        <dd>
-          <a
-            href="mailto:muhammad.ariefkk@gmail.com"
-            class="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
-          >
+  <!-- Contact Bento CTA -->
+  <section id="kontak" class="mt-16 scroll-mt-24">
+    <div class="bento-card p-7 sm:p-9">
+      <div class="max-w-xl">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          Kontak
+        </span>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+          Mari berkolaborasi.
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
+          Terbuka untuk posisi junior web developer, pengembangan sistem informasi, maupun kolaborasi proyek freelance. Hubungi saya langsung melalui kanal berikut.
+        </p>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <a
+          href="mailto:muhammad.ariefkk@gmail.com"
+          class="group flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/80 p-4 transition hover:border-emerald-500/50 dark:border-zinc-800 dark:bg-zinc-950/60"
+        >
+          <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Email</span>
+          <span class="mt-2 truncate text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-zinc-100 dark:group-hover:text-emerald-400">
             muhammad.ariefkk@gmail.com
-          </a>
-        </dd>
+          </span>
+        </a>
+
+        <a
+          href="https://wa.me/62895329169404"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/80 p-4 transition hover:border-emerald-500/50 dark:border-zinc-800 dark:bg-zinc-950/60"
+        >
+          <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">WhatsApp</span>
+          <span class="mt-2 text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-zinc-100 dark:group-hover:text-emerald-400">
+            +62 895-3291-69404 ↗
+          </span>
+        </a>
+
+        <a
+          href="https://github.com/Feyr9z"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/80 p-4 transition hover:border-emerald-500/50 dark:border-zinc-800 dark:bg-zinc-950/60"
+        >
+          <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">GitHub</span>
+          <span class="mt-2 text-sm font-semibold text-zinc-900 group-hover:text-emerald-600 dark:text-zinc-100 dark:group-hover:text-emerald-400">
+            github.com/Feyr9z ↗
+          </span>
+        </a>
       </div>
-      <div class="flex flex-col sm:flex-row sm:gap-4">
-        <dt class="w-24 shrink-0 text-zinc-500 dark:text-zinc-400">WhatsApp</dt>
-        <dd>
-          <a
-            href="https://wa.me/62895329169404"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
-          >
-            +62 895-3291-69404
-          </a>
-        </dd>
-      </div>
-      <div class="flex flex-col sm:flex-row sm:gap-4">
-        <dt class="w-24 shrink-0 text-zinc-500 dark:text-zinc-400">GitHub</dt>
-        <dd>
-          <a
-            href="https://github.com/Feyr9z"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400"
-          >
-            github.com/Feyr9z
-          </a>
-        </dd>
-      </div>
-    </dl>
+    </div>
   </section>
 </BaseLayout>

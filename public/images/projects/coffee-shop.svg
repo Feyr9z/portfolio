@@ -1,12 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-  <rect width="800" height="500" fill="#18181b"/>
-  <rect x="28" y="28" width="744" height="444" rx="12" fill="none" stroke="#27272a" stroke-width="2"/>
+  <defs>
+    <radialGradient id="g5" cx="15%" cy="85%" r="75%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#09090b"/>
+  <rect width="800" height="500" fill="url(#g5)"/>
+  <rect x="28" y="28" width="744" height="444" rx="16" fill="#18181b" fill-opacity="0.6" stroke="#27272a" stroke-width="1.5"/>
   <circle cx="56" cy="54" r="5" fill="#3f3f46"/>
   <circle cx="74" cy="54" r="5" fill="#3f3f46"/>
   <circle cx="92" cy="54" r="5" fill="#3f3f46"/>
-  <line x1="28" y1="78" x2="772" y2="78" stroke="#27272a" stroke-width="2"/>
-  <text x="64" y="218" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#a1a1aa" letter-spacing="1.5">E-COMMERCE</text>
-  <text x="64" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="600" fill="#fafafa">Kopi Tuan Haji</text>
-  <text x="64" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#71717a">Laravel · Blade · Tailwind · Midtrans · MySQL</text>
-  <text x="64" y="432" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#52525b">Screenshot preview coming soon</text>
+  <rect x="230" y="44" width="340" height="20" rx="10" fill="#09090b" stroke="#27272a"/>
+  <text x="400" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#71717a">kopi-tuan-haji / menu &amp; reservasi</text>
+  <line x1="28" y1="80" x2="772" y2="80" stroke="#27272a" stroke-width="1.5"/>
+  <rect x="56" y="108" width="688" height="204" rx="12" fill="#09090b" fill-opacity="0.68" stroke="#27272a"/>
+  <text x="84" y="152" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#34d399" letter-spacing="1.4">E-COMMERCE &amp; RESERVASI</text>
+  <text x="84" y="198" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#fafafa">Kopi Tuan Haji</text>
+  <text x="84" y="234" font-family="system-ui, sans-serif" font-size="15" fill="#a1a1aa">Katalog Menu · Keranjang · Reservasi Meja · Pembayaran Midtrans</text>
+  <text x="84" y="278" font-family="ui-monospace, monospace" font-size="13" fill="#71717a">Laravel 12 · Blade · Tailwind · Alpine.js · DomPDF · Excel</text>
+  <rect x="56" y="330" width="334" height="110" rx="12" fill="#064e3b" fill-opacity="0.24" stroke="#10b981" stroke-opacity="0.35"/>
+  <rect x="410" y="330" width="334" height="110" rx="12" fill="#09090b" fill-opacity="0.68" stroke="#27272a"/>
+  <text x="80" y="372" font-family="ui-monospace, monospace" font-size="12" fill="#6ee7b7">LAPORAN &amp; INVOICE</text>
+  <text x="80" y="406" font-family="system-ui, sans-serif" font-size="15" fill="#e4e4e7">PDF Invoice · Ekspor Excel · Chart.js</text>
+  <text x="434" y="372" font-family="ui-monospace, monospace" font-size="12" fill="#71717a">PRATINJAU</text>
+  <text x="434" y="406" font-family="ui-monospace, monospace" font-size="12" fill="#52525b">Screenshot asli segera menyusul</text>
 </svg>

@@ -1,0 +1,270 @@
+---
+interface CommandProject {
+  title: string;
+  slug: string;
+  category: string;
+  stack: string[];
+}
+
+interface Props {
+  projects: CommandProject[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div
+  id="cmd-palette"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command Palette"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+>
+  <div
+    class="w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white/95 shadow-2xl shadow-black/30 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/95"
+  >
+    <div class="flex items-center gap-3 border-b border-zinc-200 px-4 py-3.5 dark:border-zinc-800">
+      <svg class="h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="cmd-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Cari proyek, bagian halaman, atau aksi cepat..."
+        class="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+      />
+      <kbd class="rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+        ESC
+      </kbd>
+    </div>
+
+    <div id="cmd-list" class="max-h-80 overflow-y-auto p-2">
+      <div class="cmd-group">
+        <p class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+          Navigasi
+        </p>
+        <button type="button" class="cmd-item" data-action="goto" data-href="/" data-keywords="beranda home awal">
+          <span class="font-medium">Beranda</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">/</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="goto" data-href="/#proyek" data-keywords="proyek portfolio karya">
+          <span class="font-medium">Proyek Pilihan</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">#proyek</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="goto" data-href="/#pengalaman" data-keywords="pengalaman kerja magang freelance">
+          <span class="font-medium">Pengalaman &amp; Keahlian</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">#pengalaman</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="goto" data-href="/#kontak" data-keywords="kontak email whatsapp github">
+          <span class="font-medium">Kontak</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">#kontak</span>
+        </button>
+      </div>
+
+      <div class="cmd-group mt-2">
+        <p class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+          Proyek ({projects.length})
+        </p>
+        {projects.map((p) => (
+          <button
+            type="button"
+            class="cmd-item"
+            data-action="goto"
+            data-href={`/projects/${p.slug}/`}
+            data-keywords={`${p.title} ${p.category} ${p.stack.join(' ')}`}
+          >
+            <span class="truncate font-medium">{p.title}</span>
+            <span class="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-700 dark:text-emerald-300">
+              {p.category}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="cmd-group mt-2">
+        <p class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+          Aksi Cepat
+        </p>
+        <button type="button" class="cmd-item" data-action="theme" data-keywords="tema gelap terang dark light mode">
+          <span class="font-medium">Ganti Tema (Gelap / Terang)</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">Tampilan</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="copy-email" data-keywords="salin copy email muhammad arief">
+          <span class="font-medium">Salin Alamat Email</span>
+          <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">muhammad.ariefkk@gmail.com</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="external" data-href="https://wa.me/62895329169404" data-keywords="whatsapp wa chat telepon">
+          <span class="font-medium">Chat via WhatsApp</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">+62 895-3291-69404</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="external" data-href="https://github.com/Feyr9z" data-keywords="github repo kode">
+          <span class="font-medium">Buka Profil GitHub</span>
+          <span class="text-xs text-zinc-400 dark:text-zinc-500">github.com/Feyr9z</span>
+        </button>
+      </div>
+
+      <p id="cmd-empty" class="hidden px-4 py-8 text-center text-sm text-zinc-500">
+        Tidak ada hasil yang cocok.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-zinc-200 bg-zinc-50/80 px-4 py-2 text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/50">
+      <div class="flex items-center gap-3">
+        <span><kbd class="font-mono">↑↓</kbd> pilih</span>
+        <span><kbd class="font-mono">↵</kbd> buka</span>
+      </div>
+      <span>Command Palette</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cmd-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-radius: 0.625rem;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-size: 0.875rem;
+    color: rgb(63 63 70);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  :global(.dark) .cmd-item {
+    color: rgb(212 212 216);
+  }
+
+  .cmd-item:hover,
+  .cmd-item[data-active='true'] {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: rgb(6 95 70);
+  }
+
+  :global(.dark) .cmd-item:hover,
+  :global(.dark) .cmd-item[data-active='true'] {
+    background-color: rgba(16, 185, 129, 0.16);
+    color: rgb(167 243 208);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const modal = document.getElementById('cmd-palette');
+    const input = document.getElementById('cmd-input');
+    const emptyEl = document.getElementById('cmd-empty');
+    if (!modal || !input) return;
+
+    const allItems = Array.from(modal.querySelectorAll('.cmd-item'));
+    const groups = Array.from(modal.querySelectorAll('.cmd-group'));
+    let activeIndex = 0;
+
+    function visibleItems() {
+      return allItems.filter((el) => !el.classList.contains('hidden'));
+    }
+
+    function setActive(index) {
+      const items = visibleItems();
+      allItems.forEach((el) => el.removeAttribute('data-active'));
+      if (!items.length) return;
+      activeIndex = ((index % items.length) + items.length) % items.length;
+      items[activeIndex].setAttribute('data-active', 'true');
+      items[activeIndex].scrollIntoView({ block: 'nearest' });
+    }
+
+    function filter(query) {
+      const q = query.trim().toLowerCase();
+      let total = 0;
+      groups.forEach((group) => {
+        const items = Array.from(group.querySelectorAll('.cmd-item'));
+        let shown = 0;
+        items.forEach((item) => {
+          const hay = ((item.textContent || '') + ' ' + (item.dataset.keywords || '')).toLowerCase();
+          const match = !q || hay.includes(q);
+          item.classList.toggle('hidden', !match);
+          if (match) shown++;
+        });
+        group.classList.toggle('hidden', shown === 0);
+        total += shown;
+      });
+      if (emptyEl) emptyEl.classList.toggle('hidden', total > 0);
+      setActive(0);
+    }
+
+    function openPalette() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      input.value = '';
+      filter('');
+      requestAnimationFrame(() => input.focus());
+    }
+
+    function closePalette() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function runItem(item) {
+      const action = item.dataset.action;
+      const href = item.dataset.href;
+      closePalette();
+      if (action === 'goto' && href) {
+        window.location.href = href;
+      } else if (action === 'external' && href) {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      } else if (action === 'theme') {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } else if (action === 'copy-email') {
+        navigator.clipboard?.writeText('muhammad.ariefkk@gmail.com');
+        const toast = document.getElementById('copy-toast');
+        if (toast) {
+          toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+          setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none'), 2200);
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-open-cmd]').forEach((btn) => {
+      btn.addEventListener('click', openPalette);
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePalette();
+    });
+
+    allItems.forEach((item) => {
+      item.addEventListener('click', () => runItem(item));
+    });
+
+    input.addEventListener('input', () => filter(input.value));
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('hidden')) openPalette();
+        else closePalette();
+        return;
+      }
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActive(activeIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActive(activeIndex - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const items = visibleItems();
+        if (items[activeIndex]) runItem(items[activeIndex]);
+      }
+    });
+  })();
+</script>
